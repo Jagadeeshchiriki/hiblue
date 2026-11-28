@@ -25,7 +25,7 @@
 
 .concept img,
 .finished img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
