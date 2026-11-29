@@ -3,9 +3,10 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import Lenis from "lenis";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 export default function ScrollAnimations({ children }) {
   const root = useRef(null);
@@ -43,8 +44,6 @@ export default function ScrollAnimations({ children }) {
 
       if (hero) {
         const heroVideo = hero.querySelector("[data-hero-video]");
-        const firstHeroTitle = hero.querySelector("[data-hero-title-first]");
-        const finalHeroTitle = hero.querySelector("[data-hero-title-final]");
         const heroTimeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -57,12 +56,6 @@ export default function ScrollAnimations({ children }) {
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
-        });
-
-        gsap.set(finalHeroTitle, {
-          yPercent: 18,
-          autoAlpha: 0,
-          filter: "blur(7px)",
         });
 
         heroTimeline
@@ -85,29 +78,6 @@ export default function ScrollAnimations({ children }) {
               duration: 1,
             },
             0,
-          )
-          .to(
-            firstHeroTitle,
-            {
-              scale: isMobile ? 0.9 : 0.82,
-              yPercent: -16,
-              autoAlpha: 0,
-              filter: "blur(7px)",
-              transformOrigin: "50% 50%",
-              duration: 0.32,
-            },
-            0.18,
-          )
-          .to(
-            finalHeroTitle,
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              filter: "blur(0px)",
-              duration: 0.34,
-              ease: "power2.out",
-            },
-            0.46,
           );
 
         if (heroVideo) {
@@ -474,91 +444,173 @@ export default function ScrollAnimations({ children }) {
 
       const craftStory = document.querySelector("[data-craft-story]");
 
-      if (craftStory && !isMobile) {
+      if (craftStory) {
         const craftCopies = gsap.utils.toArray(
           craftStory.querySelectorAll("[data-craft-copy]"),
         );
-        let activeCraftStep = 0;
+        const craftImages = gsap.utils.toArray(
+          craftStory.querySelectorAll("[data-craft-image]"),
+        );
+        const transitionCount = Math.min(
+          craftCopies.length,
+          craftImages.length,
+        ) - 1;
 
+        gsap.set(craftImages.slice(1), {
+          clipPath: "inset(100% 0 0 0)",
+          scale: 1.07,
+        });
+        gsap.set(craftCopies, {
+          transformPerspective: 900,
+          transformOrigin: "50% 50%",
+          backfaceVisibility: "hidden",
+        });
+        gsap.set(craftCopies[0], { autoAlpha: 1, rotationX: 0 });
         gsap.set(craftCopies.slice(1), {
-          rotationX: 68,
-          y: 20,
           autoAlpha: 0,
+          rotationX: -180,
         });
 
-        const showCraftStep = (nextStep) => {
-          if (nextStep === activeCraftStep) return;
+        const craftTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: craftStory,
+            start: "top top",
+            end: () =>
+              `+=${window.innerHeight * transitionCount * (isMobile ? 0.9 : 1.15)}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: isMobile ? 0.65 : 0.9,
+            snap: transitionCount
+              ? {
+                  snapTo: 1 / transitionCount,
+                  duration: { min: 0.28, max: 0.65 },
+                  delay: 0.08,
+                  ease: "power2.inOut",
+                  directional: false,
+                  inertia: false,
+                }
+              : false,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
 
-          const previousStep = activeCraftStep;
-          const movingForward = nextStep > previousStep;
-          const previousCopy = craftCopies[previousStep];
-          const nextCopy = craftCopies[nextStep];
+        for (let index = 0; index < transitionCount; index += 1) {
+          const position = index * 1.15;
 
-          activeCraftStep = nextStep;
+          craftTimeline
+            .to(
+              craftImages[index + 1],
+              {
+                clipPath: "inset(0% 0 0 0)",
+                scale: 1,
+                duration: 1.15,
+                ease: "power2.inOut",
+              },
+              position,
+            )
+            .to(
+              craftImages[index],
+              { scale: 1.045, duration: 1.15, ease: "none" },
+              position,
+            )
+            .to(
+              craftCopies[index],
+              {
+                autoAlpha: 0,
+                rotationX: 180,
+                duration: 0.38,
+                ease: "power2.in",
+              },
+              position + 0.28,
+            )
+            .to(
+              craftCopies[index + 1],
+              {
+                autoAlpha: 1,
+                rotationX: 0,
+                duration: 0.48,
+                ease: "power2.out",
+              },
+              position + 0.48,
+            );
+        }
+      }
 
-          gsap.killTweensOf(craftCopies);
-          craftCopies.forEach((copy, index) => {
-            if (index !== previousStep && index !== nextStep) {
-              gsap.set(copy, { autoAlpha: 0 });
-            }
+      const reviewsMotion = document.querySelector("[data-reviews-motion]");
+
+      if (reviewsMotion) {
+        const reviewPath = reviewsMotion.querySelector("[data-reviews-path]");
+        const reviewCards = gsap.utils.toArray(
+          reviewsMotion.querySelectorAll("[data-review-card]"),
+        );
+        const reviewDetails = gsap.utils.toArray(
+          reviewsMotion.querySelectorAll("[data-review-details]"),
+        );
+
+        if (reviewPath && reviewCards.length) {
+          gsap.set(reviewCards, {
+            zIndex: (index) => reviewCards.length - index,
           });
 
           gsap
-            .timeline()
-            .to(
-              previousCopy,
-              {
-                rotationX: movingForward ? -68 : 68,
-                y: movingForward ? -20 : 20,
-                autoAlpha: 0,
-                duration: 0.46,
-                ease: "power2.inOut",
+            .timeline({
+              defaults: { ease: "none", stagger: 0.25 },
+              scrollTrigger: {
+                trigger: reviewsMotion,
+                start: "top top",
+                end: () => `+=${window.innerHeight * (isMobile ? 3 : 3.5)}`,
+                pin: true,
+                pinSpacing: true,
+                scrub: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
               },
+            })
+            .to(reviewCards, {
+              duration: 1,
+              motionPath: {
+                path: reviewPath,
+                align: reviewPath,
+                curviness: 2,
+                alignOrigin: [0.5, 0.5],
+              },
+            })
+            .fromTo(
+              reviewCards,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: 0.1 },
               0,
             )
             .fromTo(
-              nextCopy,
+              reviewCards,
+              { filter: "blur(1.5rem)" },
+              { filter: "blur(0rem)", duration: 0.5 },
+              0,
+            )
+            .fromTo(
+              reviewDetails,
+              { autoAlpha: 0, yPercent: 25 },
+              { autoAlpha: 1, yPercent: 0, duration: 0.1 },
+              0.5,
+            )
+            .fromTo(
+              reviewCards,
+              { scale: 0.4 },
+              { scale: 1, duration: 0.65 },
+              0,
+            )
+            .to(
+              reviewCards,
               {
-                rotationX: movingForward ? 68 : -68,
-                y: movingForward ? 20 : -20,
                 autoAlpha: 0,
+                filter: "blur(1rem)",
+                duration: 0.15,
               },
-              {
-                rotationX: 0,
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.62,
-                ease: "power3.out",
-              },
-              0.2,
-            );
-        };
-
-        ScrollTrigger.create({
-          trigger: craftStory,
-          start: "top top",
-          end: `+=${craftCopies.length * 55}%`,
-          pin: true,
-          pinSpacing: true,
-          snap: {
-            snapTo: 1 / craftCopies.length,
-            duration: { min: 0.22, max: 0.4 },
-            delay: 0.04,
-            ease: "power2.inOut",
-            directional: true,
-            inertia: false,
-          },
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const nextStep = Math.min(
-              craftCopies.length - 1,
-              Math.floor(self.progress * craftCopies.length),
-            );
-
-            showCraftStep(nextStep);
-          },
-        });
+              0.85,
+            )
+            .to(reviewDetails, { autoAlpha: 0, duration: 0.05 }, 0.9);
+        }
       }
 
       const imageDrift = document.querySelector("[data-image-drift]");
@@ -635,10 +687,13 @@ export default function ScrollAnimations({ children }) {
     }, root);
 
     ScrollTrigger.refresh();
+    const refreshAfterLoader = () => ScrollTrigger.refresh();
+    window.addEventListener("hiblue:loader-complete", refreshAfterLoader);
 
     return () => {
       removeHeroVideoListener();
       window.removeEventListener("site-menu-change", handleMenuChange);
+      window.removeEventListener("hiblue:loader-complete", refreshAfterLoader);
       context.revert();
       gsap.ticker.remove(updateLenis);
       lenis.destroy();

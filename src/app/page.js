@@ -14,11 +14,14 @@ import Transformation from "@/components/Transformation/Transformation";
 import Trust from "@/components/Trust/Trust";
 import ScrollAnimations from "@/components/ScrollAnimations/ScrollAnimations";
 import Header from "@/components/Header/Header";
+import LoadingIntro from "@/components/LoadingIntro/LoadingIntro";
+import Reviews from "@/components/Reviews/Reviews";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <ScrollAnimations>
+      <LoadingIntro />
       <Header />
       <main className={styles.homePage}>
         <Hero />
@@ -28,9 +31,10 @@ export default function Home() {
         <Transformation />
         <Services />
         <CraftStory />
+        <Reviews />
         {/* <Materials />  */}
         {/* <ImageDrift /> */}
-        <Projects />
+        {/* <Projects /> */}
         <FinalCta />
         <Footer />
       </main>

@@ -23,16 +23,7 @@ export default function Hero() {
       </div>
       <div className={styles.content} data-hero-content>
         <h1 id="hero-title" className={styles.title}>
-          <span className={styles.titleStep} data-hero-title-first>
-            Your Vision
-            <br />
-            Our Craftsmanship
-          </span>
-          <span className={styles.titleStep} data-hero-title-final>
-            Crafted to Your Design
-            <br />
-            Built to Last
-          </span>
+          <span data-hero-title>HI BLUE</span>
         </h1>
       </div>
     </section>

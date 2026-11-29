@@ -8,7 +8,7 @@ const josefinSans = Josefin_Sans({
 });
 
 export const metadata = {
-  title: { default: "HiBlue Interiors", template: "%s | HiBlue" },
+  title: { default: "HI Blue Modular Industries LLP", template: "%s | HiBlue" },
   description:
     "Considered interiors, thoughtful materials and beautifully executed spaces.",
 };
