@@ -101,7 +101,7 @@ export default function OurStory() {
       <h2 className={styles.heading} ref={heading}>
         <span>Built on Quality.</span>
         <span>
-          Driven by <em>Craftsmanship.</em>
+          Driven by Craftsmanship.
         </span>
       </h2>
 

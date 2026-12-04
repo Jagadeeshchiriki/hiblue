@@ -1,5 +1,5 @@
-import Header from "@/components/Header/Header";
-import Footer from "@/components/Footer/Footer";
+import Header from "@/app/components/Header/Header";
+import Footer from "@/app/components/Footer/Footer";
 import AboutIntro from "./AboutIntro/AboutIntro";
 import OurStory from "./OurStory/OurStory";
 import Founder from "./Founder/Founder";
