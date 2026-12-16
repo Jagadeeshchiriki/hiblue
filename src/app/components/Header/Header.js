@@ -32,6 +32,7 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [showScrollToTop, setShowScrollToTop] = useState(false);
   const [activeLink, setActiveLink] = useState(null);
   const menuId = useId();
   const menuPreview = useRef(null);
@@ -82,6 +83,8 @@ export default function Header() {
       const currentScrollY = window.scrollY;
       const distance = currentScrollY - lastScrollY;
 
+      setShowScrollToTop(currentScrollY > 500);
+
       if (!open) {
         if (currentScrollY <= 16 || distance < -6) {
           setHidden(false);
@@ -109,6 +112,17 @@ export default function Header() {
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, [open]);
+
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
 
   return (
     <>
@@ -165,6 +179,19 @@ export default function Header() {
           <span />
         </button>
       </header>
+      <button
+        className={`${styles.scrollToTop} ${
+          showScrollToTop && !open ? styles.scrollToTopVisible : ""
+        }`}
+        type="button"
+        aria-label="Scroll to top"
+        tabIndex={showScrollToTop && !open ? 0 : -1}
+        onClick={scrollToTop}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5" />
+        </svg>
+      </button>
       <div
         className={`${styles.overlay} ${open ? styles.open : ""}`}
         aria-hidden={!open}

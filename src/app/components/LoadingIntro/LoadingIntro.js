@@ -1,20 +1,19 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import heroIntroVideo from "../../../../public/images/home2-scrub1.mp4";
 import styles from "./LoadingIntro.module.css";
 
-const letters = ["H", "I", "B", "L", "U", "E"];
+const letters = ["H", "I", " ", "B", "L", "U", "E"];
 
 export default function LoadingIntro() {
   const loader = useRef(null);
   const wordmark = useRef(null);
-  const previewVideo = useRef(null);
 
   useLayoutEffect(() => {
     const root = loader.current;
     const mark = wordmark.current;
     const target =
+      document.querySelector("[data-hero-title-first]") ||
       document.querySelector("#hero-title") ||
       document.querySelector("[data-hero-content]") ||
       document.querySelector("[data-hero-title]");
@@ -33,7 +32,6 @@ export default function LoadingIntro() {
     let exiting = false;
     let fontsReady = false;
     let pageLoaded = document.readyState === "complete";
-    let previewReady = false;
     let heroVideoReady = !heroVideo || heroVideo.readyState >= 2;
     const startedAt = performance.now();
     const minimumDuration = reducedMotion ? 0 : 1450;
@@ -77,6 +75,7 @@ export default function LoadingIntro() {
     const finishSequence = () => {
       if (exiting || finished) return;
       exiting = true;
+      root.style.pointerEvents = "none";
 
       if (reducedMotion) {
         animate(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 })
@@ -95,7 +94,7 @@ export default function LoadingIntro() {
         Number.isFinite(targetFontSize) &&
         markFontSize > 0
           ? targetFontSize / markFontSize
-          : 0.45;
+          : 0.6;
       const sourceCenterX = sourceRect.left + sourceRect.width / 2;
       const sourceCenterY = sourceRect.top + sourceRect.height / 2;
       const scaledWidth = sourceRect.width * scale;
@@ -124,21 +123,17 @@ export default function LoadingIntro() {
         mark,
         [
           { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-          { transform: destination, opacity: 0.9 },
+          { transform: destination, opacity: 1, offset: 0.72 },
+          { transform: destination, opacity: 0 },
         ],
         {
-          duration: 950,
-          delay: 250,
+          duration: 1200,
+          delay: 200,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         },
-      );
-      const fade = animate(root, [{ opacity: 1 }, { opacity: 0 }], {
-        duration: 450,
-        delay: 950,
-        easing: "cubic-bezier(0.45, 0, 0.55, 1)",
-      });
-      fade?.finished.then(removeLoader, removeLoader);
-      window.setTimeout(removeLoader, 1550);
+      )
+        ?.finished.then(removeLoader, removeLoader);
+      window.setTimeout(removeLoader, 1500);
     };
 
     function skip() {
@@ -152,22 +147,12 @@ export default function LoadingIntro() {
     const onWindowLoad = () => {
       pageLoaded = true;
     };
-    const onPreviewReady = () => {
-      previewReady = true;
-    };
     const onHeroVideoReady = () => {
       heroVideoReady = true;
     };
 
     if (!pageLoaded) {
       window.addEventListener("load", onWindowLoad, { once: true });
-    }
-
-    const video = previewVideo.current;
-    if (!video || video.readyState >= 2) {
-      previewReady = true;
-    } else {
-      video.addEventListener("canplay", onPreviewReady, { once: true });
     }
 
     if (heroVideo && !heroVideoReady) {
@@ -202,8 +187,7 @@ export default function LoadingIntro() {
 
     const waitForAssets = () => {
       const elapsed = performance.now() - startedAt;
-      const allReady =
-        fontsReady && pageLoaded && previewReady && heroVideoReady;
+      const allReady = fontsReady && pageLoaded && heroVideoReady;
 
       if (elapsed >= minimumDuration && (allReady || elapsed >= maxWaitDuration)) {
         finishSequence();
@@ -220,7 +204,6 @@ export default function LoadingIntro() {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("load", onWindowLoad);
-      video?.removeEventListener("canplay", onPreviewReady);
       heroVideo?.removeEventListener("canplay", onHeroVideoReady);
       skipEvents.forEach((eventName) =>
         window.removeEventListener(eventName, skip, true),
@@ -232,23 +215,18 @@ export default function LoadingIntro() {
 
   return (
     <div className={styles.loader} ref={loader} aria-hidden="true">
-      <div className={styles.preview}>
-        <video ref={previewVideo} autoPlay loop muted playsInline preload="auto">
-          <source src={heroIntroVideo} type="video/mp4" />
-        </video>
-        <i />
-      </div>
       <div className={`${styles.shutter} ${styles.shutterLeft}`} />
       <div className={`${styles.shutter} ${styles.shutterRight}`} />
 
       <div className={styles.wordmark} ref={wordmark}>
         {letters.map((letter, index) => (
-          <span
-            className={`${styles.letter} ${index === 1 ? styles.letterGap : ""}`}
-            key={`${letter}-${index}`}
-          >
-            {letter}
-          </span>
+          letter === " " ? (
+            " "
+          ) : (
+            <span className={styles.letter} key={`${letter}-${index}`}>
+              {letter}
+            </span>
+          )
         ))}
       </div>
     </div>

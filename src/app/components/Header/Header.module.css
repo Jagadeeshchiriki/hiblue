@@ -124,6 +124,57 @@
 .menuButton span:last-child {
   top: 1.8rem;
 }
+
+.scrollToTop {
+  position: fixed;
+  z-index: 1248;
+  right: clamp(1.25rem, 4vw, 4.5rem);
+  bottom: clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 50%;
+  background: var(--foreground);
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(1rem) scale(0.92);
+  transition:
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.scrollToTopVisible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.scrollToTop svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.scrollToTop:is(:hover, :focus-visible) {
+  background: white;
+  color: var(--foreground);
+}
+
+.scrollToTop:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
 .active span:first-child {
   top: 1.58rem;
   transform: translateX(-50%) rotate(45deg);
@@ -300,6 +351,11 @@
   .menuPreview {
     display: none;
   }
+
+  .scrollToTop {
+    width: 3rem;
+    height: 3rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -311,7 +367,8 @@
   .navLabel,
   .menuPreview,
   .previewImage,
-  .previewImage img {
+  .previewImage img,
+  .scrollToTop {
     transition: none;
   }
 }
