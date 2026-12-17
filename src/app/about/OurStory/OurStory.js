@@ -25,6 +25,7 @@ export default function OurStory() {
 
       const headingLines = heading.current.querySelectorAll("span");
       const paragraphs = narrative.current.querySelectorAll("p");
+      const statementLines = statement.current.querySelectorAll("span");
 
       gsap
         .timeline({
@@ -80,10 +81,11 @@ export default function OurStory() {
         },
       });
 
-      gsap.from(statement.current, {
-        y: 60,
+      gsap.from(statementLines, {
+        yPercent: 105,
         autoAlpha: 0,
-        duration: 1,
+        stagger: 0.1,
+        duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
           trigger: statement.current,
@@ -116,6 +118,15 @@ export default function OurStory() {
         />
       </div>
 
+      <div className={styles.statement} ref={statement}>
+        <blockquote>
+          <span>
+            We don&apos;t just manufacture. We bring ideas to life With precision
+            Quality Trust.
+          </span>
+        </blockquote>
+      </div>
+
       <div className={styles.narrative} ref={narrative}>
         <p className={styles.lead}>
           Since 2017, HI BLUE MODULAR INDUSTRIES LLP has been transforming
@@ -138,12 +149,6 @@ export default function OurStory() {
         </div>
       </div>
 
-      <div className={styles.statement} ref={statement}>
-        <blockquote>
-          We don&apos;t just manufacture modular products. We bring customer
-          ideas to life with <em>precision, quality, and trust.</em>
-        </blockquote>
-      </div>
     </section>
   );
 }

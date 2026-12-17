@@ -76,7 +76,7 @@
 .copyItem h2 {
   margin: 0 0 1.5rem;
   color: white;
-  font-family: var(--font-josefin-sans), sans-serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.75rem, 5vw, 5.5rem);
   font-weight: 500;
   line-height: 1.15;

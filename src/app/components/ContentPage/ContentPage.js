@@ -3,14 +3,24 @@ import Footer from "@/app/components/Footer/Footer";
 import ArrowLink from "@/app/components/shared/ArrowLink";
 import styles from "./ContentPage.module.css";
 
-export default function ContentPage({ label, title, copy, children }) {
+export default function ContentPage({
+  label,
+  title,
+  copy,
+  children,
+  fullHeightHero = false,
+}) {
   return (
     <>
       <main className={styles.main}>
         <Header />
-        <section className={styles.hero}>
+        <section
+          className={`${styles.hero} ${
+            fullHeightHero ? styles.fullHeightHero : ""
+          }`}
+        >
           <div className={styles.content}>
-            <span>{label}</span>
+            {label ? <span>{label}</span> : null}
             <h1>{title}</h1>
             <p>{copy}</p>
             <ArrowLink href="/" light>

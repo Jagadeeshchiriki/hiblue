@@ -211,22 +211,37 @@
   }
 
   .brandLockup {
-    gap: 1rem;
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(0.75rem, 3vw, 1rem);
+    width: 100%;
     margin-bottom: 4rem;
     padding-top: 5rem;
   }
 
   .brandImage {
-    width: 36vw;
+    width: 100%;
     border-radius: 0.75rem;
   }
 
   .wordmark {
-    font-size: clamp(3.1rem, 15vw, 5.25rem);
+    max-width: 100%;
+    font-size: clamp(2.25rem, 11.5vw, 4.5rem);
+    letter-spacing: -0.065em;
   }
 
   .bottomBar {
     align-items: flex-start;
     flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandLockup {
+    grid-template-columns: minmax(5.75rem, 0.72fr) minmax(0, 1.28fr);
+  }
+
+  .wordmark {
+    font-size: clamp(2rem, 11vw, 2.5rem);
   }
 }

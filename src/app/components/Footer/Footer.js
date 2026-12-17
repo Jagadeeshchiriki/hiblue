@@ -7,6 +7,7 @@ const corporateLinks = [
   ["Home", "/"],
   ["About Us", "/about"],
   ["Services", "/services"],
+  ["Products", "/products"],
   ["Contact", "/contact"],
 ];
 

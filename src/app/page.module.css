@@ -2,7 +2,7 @@
   > section:not([data-hero]):not([data-transformation]):not([data-final-cta])
   :is(h1, h2, h3, h4, h5, h6) {
   color: #2f4858;
-  font-family: var(--font-josefin-sans), sans-serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.75rem, 4.5vw, 4.8rem);
   font-weight: 500;
   line-height: 1.3;

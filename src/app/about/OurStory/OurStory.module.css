@@ -1,17 +1,17 @@
 .story {
   position: relative;
   overflow: hidden;
-  padding: clamp(5rem, 9vw, 9rem) 0 clamp(6rem, 11vw, 11rem);
+  padding: clamp(4rem, 7vw, 7rem) 0 clamp(1.5rem, 3vw, 3rem);
   background: #f1eee6;
   color: #172017;
 }
 
 .heading {
   margin: 0 clamp(1.5rem, 5vw, 5rem) clamp(4rem, 7vw, 7rem);
-  font-size: clamp(3.2rem, 6.5vw, 7rem);
-  font-weight: 400;
-  line-height: 0.84;
-  letter-spacing: -0.06em;
+  font-size: clamp(2.75rem, 4.5vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
   text-transform: none;
 }
 
@@ -53,51 +53,73 @@
 
 .narrative {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.72fr);
-  gap: clamp(4rem, 12vw, 14rem);
-  margin: 0 clamp(1.5rem, 8vw, 8rem);
-  padding: clamp(5rem, 9vw, 9rem) 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.55vw, 1.5rem);
+  row-gap: clamp(2rem, 3vw, 3.5rem);
+  padding: clamp(3rem, 5vw, 5rem) clamp(1.25rem, 1.75vw, 1.75rem)
+    clamp(2rem, 4vw, 4rem);
 }
 
 .lead {
-  max-width: 25ch;
+  grid-column: 7 / -1;
+  max-width: 30ch;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.4vw, 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.65rem, 2.3vw, 2.65rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
 }
 
 .bodyCopy {
   display: grid;
+  grid-column: 7 / span 4;
   gap: 1.8rem;
-  align-content: end;
   color: rgb(23 32 23 / 72%);
   font-size: clamp(0.9rem, 1.05vw, 1.05rem);
   line-height: 1.75;
 }
 
 .statement {
-  margin: clamp(5rem, 10vw, 10rem) clamp(1.5rem, 5vw, 5rem) 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 1.75vw, 1.75rem) 0;
 }
 
 .statement blockquote {
-  max-width: 24ch;
-  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4.4vw, 5.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.6rem, 6.25vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
 }
 
-.statement blockquote em {
-  color: #67734f;
-  font-weight: 400;
+.statement blockquote span {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  transform-origin: left bottom;
+}
+
+@media (max-width: 1100px) {
+  .bodyCopy {
+    grid-column: 7 / span 5;
+  }
 }
 
 @media (max-width: 800px) {
+  .story {
+    padding-top: clamp(3.5rem, 9vw, 5rem);
+    padding-bottom: 1.5rem;
+  }
+
   .heading {
-    font-size: clamp(2.8rem, 11vw, 4.8rem);
-    line-height: 0.9;
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+    margin-right: 1rem;
+    margin-bottom: clamp(3rem, 10vw, 5rem);
+    margin-left: 1rem;
   }
 
   .heading span:last-child {
@@ -106,19 +128,76 @@
   }
 
   .imageFrame {
-    height: 70svh;
-    min-height: 30rem;
+    height: clamp(28rem, 70svh, 44rem);
+    min-height: 0;
   }
 
   .narrative {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2rem, 7vw, 3rem);
+    padding-top: clamp(2.5rem, 8vw, 4rem);
+    padding-bottom: clamp(1.5rem, 5vw, 2.5rem);
+    padding-inline: 0.9rem;
   }
 
-  .narrative {
-    gap: 3rem;
+  .lead {
+    grid-column: 1 / -1;
+  }
+
+  .bodyCopy {
+    grid-column: 2 / -1;
+  }
+
+  .statement {
+    padding-top: clamp(2.5rem, 8vw, 4rem);
+    padding-inline: 0.9rem;
   }
 
   .statement blockquote {
+    font-size: clamp(2.35rem, 10.4vw, 4.75rem);
+    line-height: 1;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .heading {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .imageFrame {
+    height: clamp(23rem, 68svh, 34rem);
+  }
+
+  .statement blockquote {
+    font-size: clamp(2rem, 10.2vw, 3rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+  }
+
+  .lead {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+
+  .bodyCopy {
+    grid-column: 1 / -1;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 360px) {
+  .heading,
+  .statement,
+  .narrative {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .heading {
+    margin-right: 0;
     margin-left: 0;
   }
 }

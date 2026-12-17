@@ -23,6 +23,11 @@ const links = [
     image: "/images/home/04-service-interior-design.jpg",
   },
   {
+    label: "Products",
+    href: "/products",
+    image: "/images/products/Modular%20Kitchens.jpg",
+  },
+  {
     label: "Contact",
     href: "/contact",
     image: "/images/home/09-cta-bg.jpg",
@@ -51,15 +56,15 @@ export default function Header() {
   };
 
   useEffect(() => {
+    if (!open) return;
+
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
 
-    document.body.style.overflow = open ? "hidden" : previousBodyOverflow;
-    document.documentElement.style.overflow = open
-      ? "hidden"
-      : previousHtmlOverflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     window.dispatchEvent(
-      new CustomEvent("site-menu-change", { detail: { open } }),
+      new CustomEvent("site-menu-change", { detail: { open: true } }),
     );
 
     const onKeyDown = (event) => {
@@ -71,6 +76,9 @@ export default function Header() {
     return () => {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
+      window.dispatchEvent(
+        new CustomEvent("site-menu-change", { detail: { open: false } }),
+      );
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
