@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import interiorImage from "../../../public/images/home/interior_1.jpg";
 import styles from "./ContactExperience.module.css";
+import contactImage from "../../../public/images/products/contact.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,7 +19,6 @@ export default function ContactExperience() {
   const frame = useRef(null);
   const imageWindow = useRef(null);
   const title = useRef(null);
-  const frameDetails = useRef(null);
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
@@ -29,8 +29,11 @@ export default function ContactExperience() {
             scrollTrigger: {
               trigger: hero.current,
               start: "top top",
-              end: "bottom bottom",
+              end: () => `+=${window.innerHeight * 1.25}`,
+              pin: true,
+              pinSpacing: true,
               scrub: 0.8,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           })
@@ -57,16 +60,9 @@ export default function ContactExperience() {
           .to(
             title.current,
             {
-              color: "rgba(255,255,255,0)",
-              webkitTextStrokeColor: "rgba(255,255,255,0.82)",
               scale: 1.04,
               ease: "none",
             },
-            0.08,
-          )
-          .to(
-            frameDetails.current,
-            { autoAlpha: 0, duration: 0.28, ease: "power1.out" },
             0.08,
           );
       });
@@ -100,28 +96,16 @@ export default function ContactExperience() {
 
   return (
     <>
-      <section ref={hero} className={styles.hero} aria-labelledby="contact-title">
+      <section
+        ref={hero}
+        className={styles.hero}
+        aria-labelledby="contact-title"
+      >
         <div className={styles.heroStage}>
-          <Image
-            className={styles.heroBackdrop}
-            src={interiorImage}
-            alt=""
-            fill
-            sizes="100vw"
-            loading="eager"
-            placeholder="blur"
-          />
-          <div className={styles.backdropShade} aria-hidden="true" />
-
           <div ref={frame} className={styles.frame}>
-            <div ref={frameDetails} className={styles.frameDetails}>
-              <span>HI BLUE</span>
-              <span>Let&apos;s begin</span>
-              <span>Vijayawada</span>
-            </div>
             <div ref={imageWindow} className={styles.imageWindow}>
               <Image
-                src={interiorImage}
+                src={contactImage}
                 alt="Refined interior crafted with natural materials and considered detailing"
                 fill
                 sizes="(max-width: 700px) 70vw, 38vw"
@@ -132,7 +116,6 @@ export default function ContactExperience() {
             <h1 ref={title} id="contact-title" className={styles.heroTitle}>
               Let&apos;s Talk
             </h1>
-            <p className={styles.heroCaption}>Spaces begin with a conversation.</p>
           </div>
         </div>
       </section>

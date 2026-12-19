@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
@@ -16,27 +15,6 @@ export default function ScrollAnimations({ children }) {
 
     let removeHeroVideoListener = () => {};
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1,
-    });
-    const updateLenis = (time) => lenis.raf(time * 1000);
-
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
-
-    const handleMenuChange = (event) => {
-      if (event.detail?.open) {
-        lenis.stop();
-      } else {
-        lenis.start();
-      }
-    };
-
-    window.addEventListener("site-menu-change", handleMenuChange);
 
     const context = gsap.context(() => {
       const hero = document.querySelector("[data-hero]");
@@ -544,9 +522,6 @@ export default function ScrollAnimations({ children }) {
         const reviewCards = gsap.utils.toArray(
           reviewsMotion.querySelectorAll("[data-review-card]"),
         );
-        const reviewDetails = gsap.utils.toArray(
-          reviewsMotion.querySelectorAll("[data-review-details]"),
-        );
 
         if (reviewPath && reviewCards.length) {
           gsap.set(reviewCards, {
@@ -589,12 +564,6 @@ export default function ScrollAnimations({ children }) {
               0,
             )
             .fromTo(
-              reviewDetails,
-              { autoAlpha: 0, yPercent: 25 },
-              { autoAlpha: 1, yPercent: 0, duration: 0.1 },
-              0.5,
-            )
-            .fromTo(
               reviewCards,
               { scale: 0.4 },
               { scale: 1, duration: 0.65 },
@@ -609,7 +578,8 @@ export default function ScrollAnimations({ children }) {
               },
               0.85,
             )
-            .to(reviewDetails, { autoAlpha: 0, duration: 0.05 }, 0.9);
+            // Keep the section pinned for a short scroll after the final card exits.
+            .to({}, { duration: 0.12, stagger: 0 });
         }
       }
 
@@ -692,11 +662,8 @@ export default function ScrollAnimations({ children }) {
 
     return () => {
       removeHeroVideoListener();
-      window.removeEventListener("site-menu-change", handleMenuChange);
       window.removeEventListener("hiblue:loader-complete", refreshAfterLoader);
       context.revert();
-      gsap.ticker.remove(updateLenis);
-      lenis.destroy();
     };
   }, []);
 

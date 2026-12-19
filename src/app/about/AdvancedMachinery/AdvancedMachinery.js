@@ -1,30 +1,31 @@
+import Image from "next/image";
+import automaticEdgeBanding from "../../../../public/images/machines/Automatic Edge Banding.png";
+import precisionCncMachining from "../../../../public/images/machines/Precision CNC Machining.png";
+import advancedEdgeFinishing from "../../../../public/images/machines/Advanced Edge Finishing.png";
 import styles from "./AdvancedMachinery.module.css";
 
 const MACHINES = [
   {
-    title: "Multi-Axis CNC Routing",
+    title: "Automatic Edge Banding",
     description:
-      "High-speed nested-base routing and vacuum suction tables deliver repeatable, burr-free contours across hardwood, veneered panels, and architectural composites.",
-    image:
-      "https://commons.wikimedia.org/wiki/Special:FilePath/CNC_machine.jpg?width=1400",
-    alt: "Industrial CNC woodworking router with vacuum suction fastening table",
+      "The Biesse Jade 340 delivers precise edge bonding, seamless finishes, and enhanced durability, ensuring consistent quality across every modular furniture component.",
+    image: automaticEdgeBanding,
+    alt: "Biesse Jade 340 automatic edge banding machine",
     featured: true,
   },
   {
-    title: "Precision Spindle Milling",
+    title: "Precision CNC Machining",
     description:
-      "Computer-controlled milling heads execute intricate joinery, hardware boring, and beveled edge profiles with consistent repeatability.",
-    image:
-      "https://commons.wikimedia.org/wiki/Special:FilePath/CNC_milling_machine.jpg?width=1200",
-    alt: "Precision CNC milling spindle machining a component",
+      "The Biesse Rover Multi Go delivers accurate routing, drilling, and intricate panel processing, ensuring precise dimensions, refined detailing, and consistent quality across customized modular furniture.",
+    image: precisionCncMachining,
+    alt: "Biesse Rover Multi Go CNC machining center",
   },
   {
-    title: "Modular Panel Processing",
+    title: "Advanced Edge Finishing",
     description:
-      "Synchronized panel saws, edge banders, and calibration lines scale effortlessly from bespoke one-off interiors to full-building fit-outs.",
-    image:
-      "https://commons.wikimedia.org/wiki/Special:FilePath/CNC_Machine_Facility.jpg?width=1200",
-    alt: "Modern industrial CNC manufacturing and panel processing facility",
+      "The HOMAG edge banding machine delivers precise edge application, smooth finishing, and consistent bonding, ensuring superior aesthetics and lasting durability across modular furniture components.",
+    image: advancedEdgeFinishing,
+    alt: "HOMAG edge finishing machine",
   },
 ];
 
@@ -59,11 +60,16 @@ export default function AdvancedMachinery() {
               }`}
             >
               <figure className={styles.mediaWrap}>
-                <img
+                <Image
                   src={machine.image}
                   alt={machine.alt}
                   className={styles.image}
-                  loading="lazy"
+                  fill
+                  sizes={
+                    machine.featured
+                      ? "(max-width: 960px) 90vw, 55vw"
+                      : "(max-width: 650px) 90vw, 45vw"
+                  }
                 />
               </figure>
               <div className={styles.cardBody}>

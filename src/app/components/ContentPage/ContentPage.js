@@ -9,6 +9,7 @@ export default function ContentPage({
   copy,
   children,
   fullHeightHero = false,
+  plainHero = false,
 }) {
   return (
     <>
@@ -17,15 +18,17 @@ export default function ContentPage({
         <section
           className={`${styles.hero} ${
             fullHeightHero ? styles.fullHeightHero : ""
-          }`}
+          } ${plainHero ? styles.plainHero : ""}`}
         >
           <div className={styles.content}>
-            {label ? <span>{label}</span> : null}
+            {!plainHero && label ? <span>{label}</span> : null}
             <h1>{title}</h1>
             <p>{copy}</p>
-            <ArrowLink href="/" light>
-              Back to home
-            </ArrowLink>
+            {!plainHero && (
+              <ArrowLink href="/" light>
+                Back to home
+              </ArrowLink>
+            )}
           </div>
         </section>
         {children ?? (

@@ -16,7 +16,7 @@ export default function ServicesPage() {
         </>
       }
       copy="From early space planning to material selection and on-site execution, our service structure is designed to keep every decision connected."
-      fullHeightHero
+      plainHero
     >
       <ServiceShowcase />
     </ContentPage>

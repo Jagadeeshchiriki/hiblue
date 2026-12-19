@@ -5,11 +5,11 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import architectImage from "../../../public/images/service/Architect  Designer.jpg";
-import furnitureImage from "../../../public/images/service/Customized Furniture.jpg";
-import interiorImage from "../../../public/images/service/Interior Execution.jpg";
+import furnitureImage from "../../../public/images/service/Customized Furniture.png";
+import interiorImage from "../../../public/images/service/Interior Execution.png";
 import materialImage from "../../../public/images/service/Material Finish.jpg";
-import manufacturingImage from "../../../public/images/service/Modular Manufacturing.jpg";
-import deliveryImage from "../../../public/images/service/Project Deliver.jpg";
+import manufacturingImage from "../../../public/images/service/Modular Manufacturing.png";
+import deliveryImage from "../../../public/images/service/Project Deliver.png";
 import styles from "./ServiceShowcase.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -84,6 +84,7 @@ export default function ServiceShowcase() {
           "[data-service-copy]",
           section.current,
         );
+        const transitionCount = panels.length - 1;
 
         gsap.set(panels, { zIndex: (index) => index + 1 });
         gsap.set(panels.slice(1), { clipPath: "inset(0 100% 0 0)" });
@@ -93,12 +94,17 @@ export default function ServiceShowcase() {
           scrollTrigger: {
             trigger: section.current,
             start: "top top",
-            end: () => `+=${window.innerHeight * (SERVICES.length - 1)}`,
+            end: () => `+=${window.innerHeight * transitionCount}`,
             pin: true,
             pinSpacing: true,
             scrub: 0.65,
             snap: {
-              snapTo: 1 / (SERVICES.length - 1),
+              snapTo: (progress) => {
+                const position = progress * transitionCount;
+                // An exact halfway stop stays with the preceding panel.
+                return Math.ceil(position - 0.5) / transitionCount;
+              },
+              inertia: false,
               duration: { min: 0.2, max: 0.6 },
               delay: 0.08,
               ease: "power2.inOut",

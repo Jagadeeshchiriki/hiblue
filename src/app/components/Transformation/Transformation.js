@@ -47,9 +47,8 @@ export default function Transformation() {
             To Living Spaces.
           </span>
           <span data-transformation-copy-finished aria-hidden="true">
-            Designed in Detail.
-            <br />
-            Crafted to Perfection.
+            Precision in Design.            <br />
+            Excellence in Craft.
           </span>
         </h2>
       </div>

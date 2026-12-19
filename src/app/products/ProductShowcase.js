@@ -8,7 +8,9 @@ import entertainmentImage from "../../../public/images/products/Entertainment Un
 import furnitureImage from "../../../public/images/products/Modular Furniture.jpg";
 import kitchenImage from "../../../public/images/products/Modular Kitchens.jpg";
 import officeStorageImage from "../../../public/images/products/Office Storage.jpg";
+import flushDoorImage from "../../../public/images/products/flush doors.png";
 import shelvingImage from "../../../public/images/products/Storage  Shelving.jpg";
+import storageImage from "../../../public/images/products/Storage  Shelving.png";
 import wardrobeImage from "../../../public/images/products/Wardrobes Closets.jpg";
 import styles from "../services/ServiceShowcase.module.css";
 
@@ -36,7 +38,7 @@ const PRODUCTS = [
     titleLines: ["Storage & Shelving", "Units"],
     description:
       "Practical storage solutions that make efficient use of space while maintaining a clean, organized, and refined appearance.",
-    image: shelvingImage,
+    image: storageImage,
     alt: "Refined modular storage and shelving units",
   },
   {
@@ -55,21 +57,21 @@ const PRODUCTS = [
     image: entertainmentImage,
     alt: "Contemporary modular television and entertainment unit",
   },
+  // {
+  //   title: "Crockery & Display Units",
+  //   titleLines: ["Crockery & Display", "Units"],
+  //   description:
+  //     "Beautifully finished cabinets that provide organized storage and sophisticated display solutions for dining and living spaces.",
+  //   image: shelvingImage,
+  //   alt: "Finished display cabinetry with organized shelving",
+  // },
   {
-    title: "Crockery & Display Units",
-    titleLines: ["Crockery & Display", "Units"],
+    title: "Flush Doors",
+    titleLines: ["Flush Doors"],
     description:
-      "Beautifully finished cabinets that provide organized storage and sophisticated display solutions for dining and living spaces.",
-    image: shelvingImage,
-    alt: "Finished display cabinetry with organized shelving",
-  },
-  {
-    title: "Study Tables & Workstations",
-    titleLines: ["Study Tables &", "Workstations"],
-    description:
-      "Functional workspaces crafted to support productivity, comfort, and efficient organization in everyday environments.",
-    image: officeStorageImage,
-    alt: "Functional study table and organized workstation",
+      "Sleek and durable flush doors featuring smooth surfaces, refined finishes, and clean lines, offering seamless integration with modern residential and commercial interiors.",
+    image: flushDoorImage,
+    alt: "Sleek flush doors in a modern residential setting",
   },
   {
     title: "Office Storage Solutions",
@@ -79,14 +81,14 @@ const PRODUCTS = [
     image: officeStorageImage,
     alt: "Professional modular office storage system",
   },
-  {
-    title: "Customized Interior Fixtures",
-    titleLines: ["Customized Interior", "Fixtures"],
-    description:
-      "Precision-crafted interior fixtures and furniture components developed to complement architectural details and specific project requirements.",
-    image: furnitureImage,
-    alt: "Precision-crafted customized interior fixture",
-  },
+  // {
+  //   title: "Customized Interior Fixtures",
+  //   titleLines: ["Customized Interior", "Fixtures"],
+  //   description:
+  //     "Precision-crafted interior fixtures and furniture components developed to complement architectural details and specific project requirements.",
+  //   image: furnitureImage,
+  //   alt: "Precision-crafted customized interior fixture",
+  // },
 ];
 
 export default function ProductShowcase() {

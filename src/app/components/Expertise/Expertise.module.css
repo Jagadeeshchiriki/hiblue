@@ -71,7 +71,7 @@
 
 .copyItem h3 {
   max-width: 42rem;
-  color: #2f4858;
+  color: #181919;
   font-family: var(--font-serif);
   font-size: clamp(2.75rem, 4.5vw, 4.8rem);
   font-weight: 500;
@@ -92,7 +92,7 @@
 .copyItem p {
   max-width: 40rem;
   margin-top: clamp(1.35rem, 2.8vh, 2.25rem);
-  color: #263044;
+  color: #070707;
   font-size: clamp(1rem, 1.35vw, 1.35rem);
   font-weight: 450;
   line-height: 1.55;

@@ -1,6 +1,7 @@
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { Josefin_Sans } from "next/font/google";
+import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 
 const josefinSans = Josefin_Sans({
   subsets: ["latin"],
@@ -19,7 +20,10 @@ export default function RootLayout({ children }) {
       className={josefinSans.variable}
       data-scroll-behavior="smooth"
     >
-      <body>{children}</body>
+      <body>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

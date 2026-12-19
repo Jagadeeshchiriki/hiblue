@@ -1,5 +1,5 @@
 .homePage
-  > section:not([data-hero]):not([data-transformation]):not([data-final-cta])
+  > section:not([data-hero], [data-philosophy], [data-transformation], [data-final-cta])
   :is(h1, h2, h3, h4, h5, h6) {
   color: #2f4858;
   font-family: var(--font-serif);
@@ -11,7 +11,7 @@
 
 @media (max-width: 800px) {
   .homePage
-    > section:not([data-hero]):not([data-transformation]):not([data-final-cta])
+    > section:not([data-hero], [data-philosophy], [data-transformation], [data-final-cta])
     :is(h1, h2, h3, h4, h5, h6) {
     font-size: clamp(2.5rem, 9vw, 3.5rem);
   }

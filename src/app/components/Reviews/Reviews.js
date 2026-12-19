@@ -8,37 +8,22 @@ import styles from "./Reviews.module.css";
 
 const reviews = [
   {
-    quote:
-      "The entire journey felt considered, from the first sketch to the final installation.",
-    author: "Residential client",
     image: livingRoom,
     alt: "Completed contemporary living room",
   },
   {
-    quote:
-      "Every detail was resolved with care, and the finished space works beautifully every day.",
-    author: "Kitchen client",
     image: kitchen,
     alt: "Custom modular kitchen",
   },
   {
-    quote:
-      "The team translated our ideas into storage that feels effortless and completely integrated.",
-    author: "Wardrobe client",
     image: wardrobe,
     alt: "Tailored wardrobe interior",
   },
   {
-    quote:
-      "Clear communication, precise execution, and a calm result that feels entirely our own.",
-    author: "Homeowner",
     image: bedroom,
     alt: "Finished bedroom interior",
   },
   {
-    quote:
-      "What we imagined on paper became a space with warmth, purpose, and remarkable finish.",
-    author: "Interior client",
     image: interior,
     alt: "Refined completed interior",
   },
@@ -77,21 +62,16 @@ export default function Reviews() {
           </div>
 
           <div className={styles.cardTrack}>
-            {reviews.map(({ quote, author, image, alt }) => (
-              <figure className={styles.card} data-review-card key={quote}>
+            {reviews.map(({ image, alt }) => (
+              <figure className={styles.card} data-review-card key={image.src}>
                 <div className={styles.imageWrap}>
                   <Image
                     className={styles.image}
                     src={image}
                     alt={alt}
                     fill
-                    sizes="(max-width: 767px) 16rem, 22vw"
+                    sizes="(max-width: 600px) and (prefers-reduced-motion: reduce) calc(100vw - 2rem), (prefers-reduced-motion: reduce) calc(50vw - 1.5rem), (max-width: 991px) min(88vw, max(32vw, 18rem)), max(27vw, 17rem)"
                   />
-                  <span className={styles.shade} />
-                  <figcaption className={styles.details} data-review-details>
-                    <blockquote>“{quote}”</blockquote>
-                    <p>{author}</p>
-                  </figcaption>
                 </div>
               </figure>
             ))}
