@@ -16,7 +16,7 @@ export default function ProductsPage() {
         </>
       }
       copy="From modular kitchens to purpose-built interior fixtures, every HiBlue product is manufactured with precision, functionality, and lasting quality in mind."
-      fullHeightHero
+      plainHero
     >
       <ProductShowcase />
     </ContentPage>

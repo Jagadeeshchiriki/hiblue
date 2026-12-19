@@ -4,33 +4,38 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import logoMark from "../../../../public/images/hiblue-mark.png";
+import entertainmentUnits from "../../../../public/images/products/Entertainment Units.jpg";
+import officeStorage from "../../../../public/images/products/Office Storage.jpg";
+import projectDelivery from "../../../../public/images/service/Project Deliver.png";
+import modularKitchens from "../../../../public/images/products/Modular Kitchens.jpg";
+import contactPreview from "../../../../public/images/products/contact.png";
 import styles from "./Header.module.css";
 
 const links = [
   {
     label: "Home",
     href: "/",
-    image: "/images/home/06-project-living-room.jpg",
+    image: entertainmentUnits,
   },
   {
     label: "About",
     href: "/about",
-    image: "/images/home/02-about-interior.png",
+    image: officeStorage,
   },
   {
     label: "Services",
     href: "/services",
-    image: "/images/home/04-service-interior-design.jpg",
+    image: projectDelivery,
   },
   {
     label: "Products",
     href: "/products",
-    image: "/images/products/Modular%20Kitchens.jpg",
+    image: modularKitchens,
   },
   {
     label: "Contact",
     href: "/contact",
-    image: "/images/home/09-cta-bg.jpg",
+    image: contactPreview,
   },
 ];
 
@@ -216,7 +221,7 @@ export default function Header() {
             }
           }}
         >
-          {links.map(({ label, href, image }, index) => (
+          {links.map(({ label, href }, index) => (
             <Link
               key={href}
               className={styles.navLink}
@@ -234,12 +239,12 @@ export default function Header() {
           ))}
         </nav>
         <div className={styles.menuPreview} ref={menuPreview} aria-hidden="true">
-          {links.map(({ label, image }, index) => (
+          {links.map(({ label, href, image }, index) => (
             <div
               className={`${styles.previewImage} ${
                 activeLink === index ? styles.previewImageActive : ""
               }`}
-              key={image}
+              key={href}
             >
               <Image src={image} alt="" fill sizes="24rem" />
               <span>{label}</span>
