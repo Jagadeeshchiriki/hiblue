@@ -40,7 +40,7 @@ export default function ScrollAnimations({ children }) {
           .to(
             "[data-hero-image]",
             {
-              scale: isMobile ? 1.1 : 1.2,
+              scale: isMobile ? 1.04 : 1.08,
               yPercent: isMobile ? 2 : 4,
               transformOrigin: "50% 52%",
               duration: 1,
@@ -580,51 +580,6 @@ export default function ScrollAnimations({ children }) {
             )
             // Keep the section pinned for a short scroll after the final card exits.
             .to({}, { duration: 0.12, stagger: 0 });
-        }
-      }
-
-      const imageDrift = document.querySelector("[data-image-drift]");
-
-      if (imageDrift) {
-        const imageTrack = imageDrift.querySelector(
-          "[data-image-drift-track]",
-        );
-        const imageViewport = imageTrack?.parentElement;
-
-        if (imageTrack && imageViewport) {
-          gsap.fromTo(
-            imageTrack,
-            {
-              x: 0,
-              y: () => window.innerHeight * 0.045,
-            },
-            {
-              x: () =>
-                -Math.max(0, imageTrack.scrollWidth - imageViewport.clientWidth),
-              y: () => window.innerHeight * -0.045,
-              ease: "none",
-              scrollTrigger: {
-                trigger: imageDrift,
-                start: "top top",
-                end: () => {
-                  const horizontalDistance = Math.max(
-                    0,
-                    imageTrack.scrollWidth - imageViewport.clientWidth,
-                  );
-
-                  return `+=${Math.max(
-                    window.innerHeight * 1.8,
-                    horizontalDistance * 0.75,
-                  )}`;
-                },
-                pin: true,
-                pinSpacing: true,
-                scrub: 1.35,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
         }
       }
 

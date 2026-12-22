@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import interiorImage from "../../../public/images/home/interior_1.jpg";
 import styles from "./ContactExperience.module.css";
 import contactImage from "../../../public/images/products/contact.png";
 

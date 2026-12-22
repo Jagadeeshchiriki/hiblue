@@ -14,25 +14,8 @@
   color: white;
 }
 
-.fullHeightHero {
-  min-height: 100svh;
-}
-
-.fullHeightHero .content h1 {
-  margin-top: 0;
-  font-size: clamp(1.55rem, 7.5vw, 6.5rem);
-  white-space: nowrap;
-}
-
 .content {
   max-width: 55rem;
-}
-
-.content > span {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 .content h1 {
@@ -86,34 +69,4 @@
   .plainHero .content h1 {
     font-size: clamp(1.75rem, 7.2vw, 2.25rem);
   }
-}
-
-.placeholder {
-  padding: clamp(5rem, 10vw, 10rem) clamp(1.5rem, 12vw, 12rem);
-  text-align: center;
-}
-
-.placeholder > p:first-child {
-  color: #737b5b;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.placeholder h2 {
-  margin: 1.5rem 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.9rem, 5vw, 5.25rem);
-  font-weight: 500;
-  line-height: 1.03;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.placeholder > p:last-child {
-  max-width: 35rem;
-  margin: auto;
-  color: #66685f;
-  line-height: 1.7;
 }
