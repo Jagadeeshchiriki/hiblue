@@ -126,12 +126,6 @@ export default function ContactExperience() {
             Share your requirements, drawings, timeline, or simply an early
             idea. Our team will help you shape the next practical step.
           </p>
-          <div className={styles.contactDetails}>
-            <a href="mailto:hibluemodular@gmail.com">
-              hibluemodular@gmail.com
-            </a>
-            <a href="tel:+919121215403">+91 91212 15403</a>
-          </div>
         </div>
 
         <form className={styles.form} onSubmit={handleSubmit}>
@@ -184,6 +178,12 @@ export default function ContactExperience() {
               <br />
               Vijayawada — 521108
             </address>
+            <div className={styles.contactDetails}>
+              <a href="mailto:hibluemodular@gmail.com">
+                hibluemodular@gmail.com
+              </a>
+              <a href="tel:+919121215403">+91 91212 15403</a>
+            </div>
             <a href={MAP_LINK} target="_blank" rel="noreferrer">
               Open in Google Maps ↗
             </a>

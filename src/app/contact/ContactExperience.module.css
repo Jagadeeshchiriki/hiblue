@@ -179,7 +179,7 @@
   line-height: 1.7;
 }
 
-.locationIntro a {
+.locationIntro > div > a {
   display: inline-block;
   margin-top: 1.5rem;
   padding-bottom: 0.25rem;
