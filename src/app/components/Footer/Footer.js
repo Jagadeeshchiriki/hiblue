@@ -13,16 +13,6 @@ const corporateLinks = [
 
 const socialLinks = [
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    icon: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M8 10v7M8 7v.01M12 17v-7m0 3a3 3 0 0 1 6 0v4" />
-      </>
-    ),
-  },
-  {
     label: "Instagram",
     href: "https://www.instagram.com/",
     icon: (

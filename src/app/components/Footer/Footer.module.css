@@ -141,7 +141,9 @@
 
 .bottomBar small {
   color: rgb(255 255 255 / 76%);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
 }
 
 .socials {
@@ -170,8 +172,8 @@
 }
 
 .socials svg {
-  width: 1rem;
-  height: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
