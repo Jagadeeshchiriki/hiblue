@@ -122,7 +122,6 @@ export default function ContactExperience() {
 
       <section className={styles.contactSection} aria-labelledby="enquiry-title">
         <div className={styles.contactIntro}>
-          <p className={styles.eyebrow}>Start a project</p>
           <h2 id="enquiry-title">Tell us about the space you have in mind.</h2>
           <p>
             Share your requirements, drawings, timeline, or simply an early
@@ -176,7 +175,6 @@ export default function ContactExperience() {
       <section className={styles.location} aria-labelledby="location-title">
         <div className={styles.locationIntro}>
           <div>
-            <p className={styles.eyebrow}>Visit HiBlue</p>
             <h2 id="location-title">Find our manufacturing studio.</h2>
           </div>
           <div>

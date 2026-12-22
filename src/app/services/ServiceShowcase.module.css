@@ -61,7 +61,7 @@
   font-family: var(--font-serif);
   font-size: clamp(3rem, 6.5vw, 7rem);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 1.5;
   letter-spacing: -0.055em;
   text-transform: none;
   text-wrap: balance;

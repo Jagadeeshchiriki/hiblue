@@ -188,6 +188,18 @@
   }
 }
 
+@media (max-width: 767px) {
+  .statement blockquote {
+    width: 100%;
+    margin-inline: 0;
+    font-size: clamp(1.5rem, 5.2vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-align: left;
+    text-wrap: wrap;
+  }
+}
+
 @media (max-width: 360px) {
   .heading,
   .statement,

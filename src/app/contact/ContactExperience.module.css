@@ -71,15 +71,6 @@
   max-width: 42rem;
 }
 
-.eyebrow {
-  margin-bottom: 1.5rem;
-  color: #1a1a19;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
 .contactIntro h2,
 .locationIntro h2 {
   font-family: var(--font-serif);
@@ -90,7 +81,7 @@
   text-transform: none;
 }
 
-.contactIntro > p:not(.eyebrow) {
+.contactIntro > p {
   max-width: 34rem;
   margin-top: 2rem;
   color: rgba(22, 23, 22, 0.66);
@@ -123,6 +114,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: color 180ms ease;
 }
 
 .form input,
@@ -133,15 +125,14 @@
   outline: 0;
   background: transparent;
   color: #0d0d0d;
+  caret-color: #2f4858;
   font-family: inherit;
   font-size: 1rem;
   resize: vertical;
 }
 
-.form input:focus,
-.form select:focus,
-.form textarea:focus {
-  box-shadow: 0 2px 0 #2f4858;
+.form label:focus-within > span {
+  color: #2f4858;
 }
 
 .messageField {
@@ -179,10 +170,6 @@
   gap: clamp(3rem, 10vw, 11rem);
   align-items: end;
   padding: 0 clamp(1.5rem, 7vw, 7rem) clamp(3rem, 6vw, 6rem);
-}
-
-.locationIntro .eyebrow {
-  color: #a9b28c;
 }
 
 .locationIntro address {
