@@ -1,7 +1,7 @@
 import Image from "next/image";
-import modularWorksImage from "../../../../public/images/modular_works.png";
-import deliverImage from "../../../../public/images/home/deliver.jpg";
-import designImage from "../../../../public/images/home/design.jpg";
+import modularWorksImage from "../../../../public/images/home/expertise/modular_works.webp";
+import deliverImage from "../../../../public/images/home/expertise/deliver.jpg";
+import designImage from "../../../../public/images/home/expertise/design.jpg";
 import styles from "./Expertise.module.css";
 
 const expertise = [

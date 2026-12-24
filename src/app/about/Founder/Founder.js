@@ -1,5 +1,5 @@
 import Image from "next/image";
-import founderImage from "../../../../public/images/home/philosophy-manufacturing.png";
+import founderImage from "../../../../public/images/about/founder/philosophy-manufacturing.webp";
 import machineryStyles from "../AdvancedMachinery/AdvancedMachinery.module.css";
 import styles from "./Founder.module.css";
 

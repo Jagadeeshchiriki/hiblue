@@ -1,8 +1,8 @@
 import Image from "next/image";
-import craftImageOne from "../../../../public/images/home/craft/craft1.jpg";
-import craftImageTwo from "../../../../public/images/home/craft/craft2.jpg";
-import craftImageThree from "../../../../public/images/home/craft/craftstoryimg.png";
-import craftImageFour from "../../../../public/images/home/craft/craft4.jpg";
+import craftImageOne from "../../../../public/images/home/craft/craft1.webp";
+import craftImageTwo from "../../../../public/images/home/craft/craft3.webp";
+import craftImageThree from "../../../../public/images/home/craft/craft5.webp";
+import craftImageFour from "../../../../public/images/home/craft/craft4.webp";
 import styles from "./CraftStory.module.css";
 
 const story = [

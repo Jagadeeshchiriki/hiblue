@@ -1,5 +1,5 @@
 import Image from "next/image";
-import manufacturingImage from "../../../../public/images/home/philosophy-manufacturing.png";
+import manufacturingImage from "../../../../public/images/home/philosophy/philosophy-manufacturing.jpg";
 import styles from "./Philosophy.module.css";
 
 export default function Philosophy() {

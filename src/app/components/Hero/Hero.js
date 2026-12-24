@@ -1,4 +1,4 @@
-import heroIntroVideo from "../../../../public/images/home2-scrub1.mp4";
+import heroIntroVideo from "../../../../public/images/home2-scrub1_2.mp4";
 import styles from "./Hero.module.css";
 
 export default function Hero() {

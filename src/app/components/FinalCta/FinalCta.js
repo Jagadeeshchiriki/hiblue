@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ctaImage from "../../../../public/images/home/cta.png";
+import ctaImage from "../../../../public/images/home/fina-ta/cta.png";
 import ArrowLink from "../shared/ArrowLink";
 import styles from "./FinalCta.module.css";
 export default function FinalCta() {

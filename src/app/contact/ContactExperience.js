@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ContactExperience.module.css";
-import contactImage from "../../../public/images/products/contact.png";
+import contactImage from "../../../public/images/contact/contac-xperience/contact.png";
 
 gsap.registerPlugin(ScrollTrigger);
 

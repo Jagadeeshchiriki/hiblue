@@ -61,8 +61,8 @@
   font-family: var(--font-serif);
   font-size: clamp(3rem, 6.5vw, 7rem);
   font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.055em;
+  line-height: 1.2;
+  letter-spacing: 0em;
   text-transform: none;
   text-wrap: balance;
 }
@@ -96,7 +96,7 @@
   .copy h2 {
     max-width: 100%;
     font-size: clamp(2rem, 8.5vw, 4.5rem);
-    line-height: 0.98;
+    line-height: 1.2;
   }
 
   .description {

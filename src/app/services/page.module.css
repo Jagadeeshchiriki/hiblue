@@ -10,7 +10,7 @@
   padding: 8rem clamp(1.5rem, 8vw, 8rem);
   background:
     linear-gradient(90deg, rgb(7 8 7 / 70%), rgb(7 8 7 / 12%)),
-    url("/images/hero.jpg") center/cover;
+    url("/images/shared/hero/hero.jpg") center/cover;
   color: white;
 }
 

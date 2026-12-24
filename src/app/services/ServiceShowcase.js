@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import architectImage from "../../../public/images/service/Architect  Designer.jpg";
-import furnitureImage from "../../../public/images/service/Customized Furniture.png";
-import interiorImage from "../../../public/images/service/Interior Execution.png";
-import materialImage from "../../../public/images/service/Material Finish.jpg";
-import manufacturingImage from "../../../public/images/service/Modular Manufacturing.png";
-import deliveryImage from "../../../public/images/service/Project Deliver.png";
+import architectImage from "../../../public/images/services/servic-howcase/Architect  Designer.png";
+import furnitureImage from "../../../public/images/services/servic-howcase/Customized Furniture.webp";
+import interiorImage from "../../../public/images/services/servic-howcase/Interior Execution.jpg";
+import materialImage from "../../../public/images/services/servic-howcase/Material Finish.jpg";
+import manufacturingImage from "../../../public/images/services/servic-howcase/Modular Manufacturing.jpg";
+import deliveryImage from "../../../public/images/services/servic-howcase/Project Deliver.jpg";
 import styles from "./ServiceShowcase.module.css";
 
 gsap.registerPlugin(ScrollTrigger);

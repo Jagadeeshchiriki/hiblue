@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import storyImage from "../../../../public/images/about/our-story.png";
+import storyImage from "../../../../public/images/about/ou-tory/our-story.webp";
 import styles from "./OurStory.module.css";
 
 gsap.registerPlugin(ScrollTrigger);

@@ -1,7 +1,7 @@
 import Image from "next/image";
-import automaticEdgeBanding from "../../../../public/images/machines/Automatic Edge Banding.png";
-import precisionCncMachining from "../../../../public/images/machines/Precision CNC Machining.png";
-import advancedEdgeFinishing from "../../../../public/images/machines/Advanced Edge Finishing.png";
+import automaticEdgeBanding from "../../../../public/images/about/advance-achinery/Automatic Edge Banding.png";
+import precisionCncMachining from "../../../../public/images/about/advance-achinery/Precision CNC Machining.png";
+import advancedEdgeFinishing from "../../../../public/images/about/advance-achinery/Advanced Edge Finishing.png";
 import styles from "./AdvancedMachinery.module.css";
 
 const MACHINES = [

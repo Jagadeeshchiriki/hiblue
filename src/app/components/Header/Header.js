@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import logoMark from "../../../../public/images/hiblue-mark.png";
+import logoMark from "../../../../public/images/home/layout/hiblue-mark.webp";
 import entertainmentUnits from "../../../../public/images/products/Entertainment Units.jpg";
 import officeStorage from "../../../../public/images/products/Office Storage.jpg";
-import projectDelivery from "../../../../public/images/service/Project Deliver.png";
+import projectDelivery from "../../../../public/images/shared/header/Project Deliver.png";
 import modularKitchens from "../../../../public/images/products/Modular Kitchens.jpg";
-import contactPreview from "../../../../public/images/products/contact.png";
+import contactPreview from "../../../../public/images/contact/contac-xperience/contact.png";
 import styles from "./Header.module.css";
 
 const links = [

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import conceptImage from "../../../../public/images/home/kitchen_wireframe.jpg";
-import finishedImage from "../../../../public/images/home/kitchen1.jpg";
+import conceptImage from "../../../../public/images/home/transformation/kitchen_wireframe.jpg";
+import finishedImage from "../../../../public/images/home/transformation/kitchen1.jpg";
 import styles from "./Transformation.module.css";
 
 export default function Transformation() {

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import footerImage from "../../../../public/images/home/artisan-1.webp";
+import footerImage from "../../../../public/images/shared/footer/artisan-1.webp";
 import styles from "./Footer.module.css";
 
 const corporateLinks = [

@@ -1,9 +1,9 @@
 import Image from "next/image";
-import livingRoom from "../../../../public/images/home/interior_1.jpg";
-import kitchen from "../../../../public/images/home/kitchen1.jpg";
-import wardrobe from "../../../../public/images/home/Wardrobe.webp";
-import bedroom from "../../../../public/images/home/06-project-bedroom.jpg";
-import interior from "../../../../public/images/home/interior_units4.jpg";
+import livingRoom from "../../../../public/images/home/services/interior_1.jpg";
+import kitchen from "../../../../public/images/home/transformation/kitchen1.jpg";
+import wardrobe from "../../../../public/images/home/reviews/Wardrobe.webp";
+import bedroom from "../../../../public/images/home/reviews/06-project-bedroom.jpg";
+import interior from "../../../../public/images/home/reviews/interior_units4.jpg";
 import styles from "./Reviews.module.css";
 
 const reviews = [

@@ -40,7 +40,7 @@ export default function ScrollAnimations({ children }) {
           .to(
             "[data-hero-image]",
             {
-              scale: isMobile ? 1.04 : 1.08,
+              scale: isMobile ? 1.01 : 1.02,
               yPercent: isMobile ? 2 : 4,
               transformOrigin: "50% 52%",
               duration: 1,
