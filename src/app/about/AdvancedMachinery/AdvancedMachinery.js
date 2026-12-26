@@ -90,37 +90,36 @@ export default function AdvancedMachinery() {
           return;
         }
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: grid,
-            start: "center center",
-            end: () => `+=${window.innerHeight * (cards.length / count - 1)}`,
-            pin: true,
-            scrub: true,
+        const steps = cards.length / count - 1;
+        const timeline = gsap.timeline({ paused: true });
+        cards.slice(count).forEach((card, index) => {
+          const step = Math.floor(index / count);
+          const delay = (index % count) * 0.12;
+          timeline.fromTo(
+            card,
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.76, ease: "none" },
+            step + 0.12 + delay,
+          );
+        });
+        timeline.to({}, { duration: 0.12 }, steps - 0.12);
+
+        ScrollTrigger.create({
+          trigger: grid,
+          start: "center center",
+          end: () => `+=${window.innerHeight * steps}`,
+          pin: true,
+          animation: timeline,
+          scrub: true,
+          snap: {
+            snapTo: 1 / steps,
+            directional: false,
+            inertia: false,
+            delay: 0.1,
+            duration: { min: 0.2, max: 0.45 },
+            ease: "power2.out",
           },
         });
-        for (let i = count; i < cards.length; i += count) {
-          const at = i / count - 1;
-          timeline
-            .to(
-              cards.slice(i - count, i),
-              {
-                autoAlpha: 0,
-                y: -36,
-                duration: 0.45,
-              },
-              at + 0.18,
-            )
-            .from(
-              cards.slice(i, i + count),
-              {
-                autoAlpha: 0,
-                y: 48,
-                duration: 0.55,
-              },
-              at + 0.45,
-            );
-        }
         return () => grid.classList.remove(styles.stacked);
       },
     );

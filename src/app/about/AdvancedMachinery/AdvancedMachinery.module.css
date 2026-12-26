@@ -125,6 +125,8 @@
 
 .stacked .card {
   grid-row: 1;
+  box-shadow: none;
+  transform: none;
 }
 
 .stacked .card:nth-child(odd) {
