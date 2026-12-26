@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import forestImage from "../../../../public/images/about/abou-ntro/Forest_Gallery.webp";
-import truckImage from "../../../../public/images/about/abou-ntro/truck2.png";
+import truckImage from "../../../../public/images/about/abou-ntro/truck3.png";
 import styles from "./AboutIntro.module.css";
 
 gsap.registerPlugin(ScrollTrigger);

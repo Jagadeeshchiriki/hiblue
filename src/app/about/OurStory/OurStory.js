@@ -9,6 +9,16 @@ import styles from "./OurStory.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const clients = [
+  ["Hettich", "hettich"],
+  ["Hafele", "hafele"],
+  ["Virgo", "virgo"],
+  ["Greenply", "greenply"],
+  ["REHAU", "rehau"],
+  ["Century Laminates", "centurylaminates"],
+  ["Greenlam Laminates", "greenlam"],
+];
+
 export default function OurStory() {
   const section = useRef(null);
   const heading = useRef(null);
@@ -112,24 +122,48 @@ export default function OurStory() {
           ref={image}
           className={styles.image}
           src={storyImage}
-          alt="HiBlue craftspeople measuring a modular panel in the manufacturing facility"
+          alt="HI BLUE craftspeople measuring a modular panel in the manufacturing facility"
           fill
           sizes="100vw"
         />
       </div>
 
+      <section className={styles.clients} aria-labelledby="clients-title">
+        <h2 id="clients-title">Our Clients</h2>
+        <div className={styles.marquee}>
+          <div className={styles.track}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {clients.map(([name, file]) => (
+                  <li key={file}>
+                    {file ? (
+                      <Image
+                        src={`/images/about/clients/${file}.webp`}
+                        alt={name}
+                        width={150}
+                        height={80}
+                        unoptimized
+                      />
+                    ) : (
+                      <strong>{name}</strong>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <div className={styles.statement} ref={statement}>
-        <blockquote>
-          <span>
-            We don&apos;t just manufacture. We bring ideas to life With precision
-            Quality Trust.
-          </span>
-        </blockquote>
+        <h2>
+          <span>Why Choose Us?</span>
+        </h2>
       </div>
 
       <div className={styles.narrative} ref={narrative}>
         <p className={styles.lead}>
-          Since 2017, HI BLUE MODULAR INDUSTRIES LLP has been transforming
+          Since 2017, we have been transforming
           ideas and customer designs into high-quality modular solutions.
         </p>
         <div className={styles.bodyCopy}>

@@ -12,6 +12,9 @@ import flushDoorImage from "../../../public/images/products/flush doors.png";
 import shelvingImage from "../../../public/images/products/Storage  Shelving.jpg";
 import storageImage from "../../../public/images/products/Storage  Shelving.png";
 import wardrobeImage from "../../../public/images/products/Wardrobes Closets.jpg";
+import poojaImage from "../../../public/images/products/pooja units.png";
+import walkInClosetImage from "../../../public/images/products/walk-in closets.png";
+
 import styles from "../services/ServiceShowcase.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -42,6 +45,14 @@ const PRODUCTS = [
     alt: "Refined modular storage and shelving units",
   },
   {
+    title: "Pooja Units",
+    titleLines: ["Pooja", "Units"],
+    description:
+      "Thoughtfully crafted pooja units that blend traditional elements, elegant wooden finishes, and functional storage to create a peaceful devotional space.",
+    image: poojaImage,
+    alt: "Elegant modular pooja unit with refined wooden finishes",
+  },
+  {
     title: "Customized Modular Furniture",
     titleLines: ["Customized Modular", "Furniture"],
     description:
@@ -57,14 +68,7 @@ const PRODUCTS = [
     image: entertainmentImage,
     alt: "Contemporary modular television and entertainment unit",
   },
-  // {
-  //   title: "Crockery & Display Units",
-  //   titleLines: ["Crockery & Display", "Units"],
-  //   description:
-  //     "Beautifully finished cabinets that provide organized storage and sophisticated display solutions for dining and living spaces.",
-  //   image: shelvingImage,
-  //   alt: "Finished display cabinetry with organized shelving",
-  // },
+
   {
     title: "Flush Doors",
     titleLines: ["Flush Doors"],
@@ -81,14 +85,6 @@ const PRODUCTS = [
     image: officeStorageImage,
     alt: "Professional modular office storage system",
   },
-  // {
-  //   title: "Customized Interior Fixtures",
-  //   titleLines: ["Customized Interior", "Fixtures"],
-  //   description:
-  //     "Precision-crafted interior fixtures and furniture components developed to complement architectural details and specific project requirements.",
-  //   image: furnitureImage,
-  //   alt: "Precision-crafted customized interior fixture",
-  // },
 ];
 
 export default function ProductShowcase() {

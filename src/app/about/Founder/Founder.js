@@ -34,7 +34,7 @@ export default function Founder() {
           <blockquote
             className={`${styles.founderQuote}`}
           >
-            HiBlue began with a simple belief: every customer deserves a space
+            HI BLUE began with a simple belief: every customer deserves a space
             that is thoughtfully made, precisely built, and created to last.
           </blockquote>
           <div className={styles.copy}>

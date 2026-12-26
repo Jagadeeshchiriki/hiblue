@@ -21,7 +21,7 @@ export default function ProductsPage() {
             </h1>
             <p>
               From modular kitchens to purpose-built interior fixtures, every
-              HiBlue product is manufactured with precision, functionality,
+              HI BLUE product is manufactured with precision, functionality,
               and lasting quality in mind.
             </p>
           </div>

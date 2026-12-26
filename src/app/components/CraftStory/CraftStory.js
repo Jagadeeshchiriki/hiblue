@@ -20,7 +20,7 @@ const story = [
   },
   {
     title: "The Transformation",
-    text: "Watch your vision take shape as wireframes evolve into functional, beautifully finished spaces.",
+    text: "Watch your vision take shape as blueprint evolve into functional, beautifully finished spaces.",
     image: craftImageThree,
     alt: "A modular interior taking shape",
   },

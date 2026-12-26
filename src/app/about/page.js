@@ -6,7 +6,7 @@ import Founder from "./Founder/Founder";
 import AdvancedMachinery from "./AdvancedMachinery/AdvancedMachinery";
 
 export const metadata = {
-  title: "About HiBlue",
+  title: "About HI BLUE",
 };
 
 export default function AboutPage() {

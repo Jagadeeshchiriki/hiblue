@@ -51,7 +51,7 @@
   font-size: clamp(4rem, 10.5vw, 11rem);
   font-weight: 500;
   line-height: 0.82;
-  letter-spacing: -0.075em;
+  letter-spacing: 0.001em;
   text-transform: uppercase;
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
@@ -118,7 +118,6 @@
 }
 
 .form input,
-.form select,
 .form textarea {
   width: 100%;
   border: 0;
@@ -137,6 +136,18 @@
 
 .messageField {
   grid-column: 1 / -1;
+}
+
+.form input[aria-invalid="true"] {
+  border-bottom-color: #ab2626;
+}
+
+.emailError {
+  color: #ab2626;
+}
+
+.emailError:empty {
+  display: none;
 }
 
 .form button {

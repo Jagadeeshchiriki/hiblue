@@ -1,21 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import doorImage from "../../../../public/images/home/services/interior_units1.jpg";
-import doorRevealImage from "../../../../public/images/home/services/interior_units3.jpg";
-import interiorImage from "../../../../public/images/home/services/interior_1.jpg";
-import interiorRevealImage from "../../../../public/images/home/services/interior_2.jpg";
+import crockeryImage from "../../../../public/images/home/services/interior_units1.jpg";
+import crockeryRevealImage from "../../../../public/images/home/services/interior_units3.jpg";
 import kitchenImage from "../../../../public/images/home/services/kitchen2.jpg";
 import kitchenRevealImage from "../../../../public/images/home/services/kitchen4.jpg";
 import wardrobeImage from "../../../../public/images/home/services/wardrobe3.jpg";
 import wardrobeRevealImage from "../../../../public/images/home/services/wardrobe4.jpg";
+import doorImage from "../../../../public/images/home/services/flushdoor1.png";
+import doorRevealImage from "../../../../public/images/home/services/flushdoor2.png";
 import styles from "./Services.module.css";
 
 const services = [
-  {
-    name: "Interior Design",
-    description: "Spaces composed around the way you live.",
-    images: [interiorImage, interiorRevealImage],
-  },
   {
     name: "Modular Kitchens",
     description: "Beautifully planned for effortless everyday use.",
@@ -27,8 +22,13 @@ const services = [
     images: [wardrobeImage, wardrobeRevealImage],
   },
   {
-    name: "Interior Units",
+    name: "Crockery Units",
     description: "The first detail that sets the tone for your home.",
+    images: [crockeryImage, crockeryRevealImage],
+  },
+  {
+    name: "Flush Doors",
+    description: "Seamless finishes that complement every space.",
     images: [doorImage, doorRevealImage],
   },
 ];

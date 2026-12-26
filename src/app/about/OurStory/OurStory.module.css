@@ -51,6 +51,65 @@
   pointer-events: none;
 }
 
+.clients {
+  padding: clamp(2rem, 4vw, 4rem) 0;
+  background: white;
+  text-align: center;
+}
+
+.clients h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.track,
+.track ul {
+  display: flex;
+  width: max-content;
+}
+
+.track {
+  animation: clientsScroll 32s linear infinite;
+}
+
+.track ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.track li {
+  display: grid;
+  place-items: center;
+  width: max(10rem, 16.667vw);
+}
+
+.track img {
+  width: clamp(7rem, 9vw, 9.375rem);
+  height: clamp(3.75rem, 5vw, 5rem);
+  object-fit: contain;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes clientsScroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .track { animation: none; }
+  .track ul[aria-hidden="true"] { display: none; }
+}
+
 .narrative {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -84,7 +143,7 @@
   padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 1.75vw, 1.75rem) 0;
 }
 
-.statement blockquote {
+.statement h2 {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -96,7 +155,7 @@
   text-transform: uppercase;
 }
 
-.statement blockquote span {
+.statement h2 span {
   display: block;
   width: 100%;
   overflow: hidden;
@@ -153,7 +212,7 @@
     padding-inline: 0.9rem;
   }
 
-  .statement blockquote {
+  .statement h2 {
     font-size: clamp(2.35rem, 10.4vw, 4.75rem);
     line-height: 1;
   }
@@ -170,7 +229,7 @@
     height: clamp(23rem, 68svh, 34rem);
   }
 
-  .statement blockquote {
+  .statement h2 {
     font-size: clamp(2rem, 10.2vw, 3rem);
     line-height: 1.03;
     letter-spacing: -0.045em;
@@ -189,7 +248,7 @@
 }
 
 @media (max-width: 767px) {
-  .statement blockquote {
+  .statement h2 {
     width: 100%;
     margin-inline: 0;
     font-size: clamp(1.5rem, 5.2vw, 2.5rem);
@@ -197,6 +256,12 @@
     letter-spacing: -0.025em;
     text-align: left;
     text-wrap: wrap;
+  }
+}
+
+@media (width < 500px) {
+  .statement h2 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
   }
 }
 

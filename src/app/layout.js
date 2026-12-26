@@ -10,7 +10,7 @@ const josefinSans = Josefin_Sans({
 
 export const metadata = {
   icons: { icon: "/images/home/layout/hiblue-mark.webp" },
-  title: { default: "HI Blue Modular Industries LLP", template: "%s | HiBlue" },
+  title: { default: "HI BLUE MODULAR INDUSTRIES LLP", template: "%s | HI BLUE" },
   description:
     "Considered interiors, thoughtful materials and beautifully executed spaces.",
 };

@@ -2,6 +2,7 @@ import Image from "next/image";
 import modularWorksImage from "../../../../public/images/home/expertise/modular_works.webp";
 import deliverImage from "../../../../public/images/home/expertise/deliver.jpg";
 import designImage from "../../../../public/images/home/expertise/design.jpg";
+import supportImage from "../../../../public/images/home/expertise/support.png";
 import styles from "./Expertise.module.css";
 
 const expertise = [
@@ -10,7 +11,14 @@ const expertise = [
     description:
       "Send us your approved drawings, dimensions and finish selections. We review the details with your team before production begins.",
     image: designImage,
-    alt: "Worker processing white modular boards in the HIBLUE factory",
+    alt: "Worker processing white modular boards in the HI BLUE factory",
+  },
+  {
+    title: "Supporting Your Design Vision",
+    description:
+      "We provide end-to-end support to architects and interior designers, ensuring their design vision is executed as intended.",
+    image: supportImage,
+    alt: "Architect and modular manufacturing team reviewing design specifications",
   },
   {
     title: "Built to Your Specifications",

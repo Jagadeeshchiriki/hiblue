@@ -528,17 +528,27 @@ export default function ScrollAnimations({ children }) {
             zIndex: (index) => reviewCards.length - index,
           });
 
+          const stagger = 0.25;
+          const travel = () => window.innerHeight * (isMobile ? 3 : 3.5);
+          const lastCenter = ((reviewCards.length - 1) * stagger + 0.65) /
+            ((reviewCards.length - 1) * stagger + 1);
+
+          ScrollTrigger.create({
+            trigger: reviewsMotion,
+            start: "top top",
+            end: () => `+=${travel() * lastCenter}`,
+            pin: true,
+            anticipatePin: 1,
+          });
+
           gsap
             .timeline({
-              defaults: { ease: "none", stagger: 0.25 },
+              defaults: { ease: "none", stagger },
               scrollTrigger: {
                 trigger: reviewsMotion,
                 start: "top top",
-                end: () => `+=${window.innerHeight * (isMobile ? 3 : 3.5)}`,
-                pin: true,
-                pinSpacing: true,
+                end: () => `+=${travel()}`,
                 scrub: true,
-                anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
             })
@@ -577,9 +587,7 @@ export default function ScrollAnimations({ children }) {
                 duration: 0.15,
               },
               0.85,
-            )
-            // Keep the section pinned for a short scroll after the final card exits.
-            .to({}, { duration: 0.12, stagger: 0 });
+            );
         }
       }
 

@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./ContactExperience.module.css";
-import contactImage from "../../../public/images/contact/contac-xperience/contact.png";
+import contactImage from "../../../public/images/contact/contac-xperience/contact1.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,24 +73,28 @@ export default function ContactExperience() {
     };
   }, []);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(
-      `Project enquiry from ${data.get("name") || "website visitor"}`,
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${data.get("name") || ""}`,
-        `Email: ${data.get("email") || ""}`,
-        `Phone: ${data.get("phone") || ""}`,
-        `Project type: ${data.get("projectType") || ""}`,
-        "",
-        data.get("message") || "",
-      ].join("\n"),
-    );
+  const [status, setStatus] = useState("idle");
+  const [emailError, setEmailError] = useState(false);
 
-    window.location.href = `mailto:hibluemodular@gmail.com?subject=${subject}&body=${body}`;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        body: new FormData(form),
+      });
+      if (!response.ok) {
+        setStatus(response.status === 400 ? "invalid" : "error");
+        return;
+      }
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -107,7 +111,7 @@ export default function ContactExperience() {
                 src={contactImage}
                 alt="Refined interior crafted with natural materials and considered detailing"
                 fill
-                sizes="(max-width: 700px) 70vw, 38vw"
+                sizes="max(100vw, 177.78svh)"
                 loading="eager"
                 placeholder="blur"
               />
@@ -135,40 +139,74 @@ export default function ContactExperience() {
           </label>
           <label>
             <span>Email address</span>
-            <input name="email" type="email" autoComplete="email" required />
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              pattern=".+@.+[.].+"
+              required
+              aria-invalid={emailError}
+              aria-describedby="email-error"
+              onInvalid={() => setEmailError(true)}
+              onBlur={(event) => {
+                const field = event.currentTarget;
+                setEmailError(Boolean(field.value) && !field.validity.valid);
+              }}
+              onChange={(event) => {
+                if (event.currentTarget.validity.valid) setEmailError(false);
+              }}
+            />
+            <small id="email-error" role="alert" className={styles.emailError}>
+              {emailError && "Enter a valid email address, like name@example.com."}
+            </small>
           </label>
           <label>
             <span>Phone number</span>
-            <input name="phone" type="tel" autoComplete="tel" />
+            <input
+              name="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel"
+              maxLength={10}
+              pattern="[0-9]{10}"
+              title="Enter exactly 10 digits"
+              onInput={(event) => {
+                const field = event.currentTarget;
+                field.value = field.value.replace(/\D/g, "").slice(0, 10);
+              }}
+              onPaste={(event) => {
+                event.preventDefault();
+                const field = event.currentTarget;
+                const digits = event.clipboardData.getData("text").replace(/\D/g, "");
+                const available = 10 - field.value.length + field.selectionEnd - field.selectionStart;
+                field.setRangeText(digits.slice(0, available), field.selectionStart, field.selectionEnd, "end");
+              }}
+            />
           </label>
           <label>
             <span>Project type</span>
-            <select name="projectType" defaultValue="">
-              <option value="" disabled>
-                Select a service
-              </option>
-              <option>Modular manufacturing</option>
-              <option>Customized furniture</option>
-              <option>Interior execution</option>
-              <option>Architect and designer support</option>
-              <option>Delivery and installation</option>
-            </select>
+            <input name="projectType" type="text" />
           </label>
           <label className={styles.messageField}>
             <span>Tell us about your project</span>
             <textarea name="message" rows="5" required />
           </label>
-          <button type="submit">
-            <span>Prepare enquiry</span>
+          <button type="submit" disabled={status === "sending"}>
+            <span>{status === "sending" ? "Sending…" : "Submit Enquiry"}</span>
             <span aria-hidden="true">↗</span>
           </button>
+          <div role="status">
+            {status === "sent" && "Thank you. Your enquiry was sent."}
+            {status === "invalid" && "Please check your name, email, phone and message."}
+            {status === "error" && "Couldn’t send your enquiry. Please email hibluemodular@gmail.com."}
+          </div>
         </form>
       </section>
 
       <section className={styles.location} aria-labelledby="location-title">
         <div className={styles.locationIntro}>
           <div>
-            <h2 id="location-title">Find our manufacturing studio.</h2>
+            <h2 id="location-title">Find our manufacturing studio here.</h2>
           </div>
           <div>
             <address>
@@ -192,7 +230,7 @@ export default function ContactExperience() {
         <div className={styles.mapFrame}>
           <iframe
             src={MAP_EMBED}
-            title="Hi Blue Modular Industries LLP location"
+            title="HI BLUE MODULAR INDUSTRIES LLP location"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

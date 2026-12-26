@@ -123,7 +123,32 @@
   }
 }
 
+.stacked .card {
+  grid-row: 1;
+}
+
+.stacked .card:nth-child(odd) {
+  grid-column: 1;
+}
+
+.stacked .card:nth-child(even) {
+  grid-column: 2;
+}
+
+.stacked .mediaWrap {
+  aspect-ratio: auto;
+  height: min(29vw, 42svh, 26rem);
+}
+
 @media (max-width: 650px) {
+  .stacked .card:nth-child(even) {
+    grid-column: 1;
+  }
+
+  .stacked .mediaWrap {
+    height: min(56vw, 38svh);
+  }
+
   .heading {
     font-size: clamp(2rem, 8vw, 3.5rem);
   }

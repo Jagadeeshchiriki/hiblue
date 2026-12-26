@@ -51,6 +51,7 @@
 }
 
 .copyItems {
+  container-type: inline-size;
   position: absolute;
   inset: 0;
 }
@@ -99,6 +100,10 @@
   text-wrap: balance;
 }
 
+.copyItem:nth-child(2) h3 {
+  font-size: min(10.5cqw, 4.4rem);
+}
+
 @media (max-width: 800px) {
   .shell {
     padding: 1.5rem 1.25rem;
@@ -123,6 +128,10 @@
 
   .copyItem h3 {
     font-size: clamp(2.5rem, 9vw, 3.5rem);
+  }
+
+  .copyItem:nth-child(2) h3 {
+    font-size: min(10.5cqw, 3.5rem);
   }
 
   .accent {

@@ -78,22 +78,23 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(1rem, 1.6vw, 1.75rem);
   margin: auto 0 clamp(4rem, 7vw, 7rem);
   padding-top: clamp(5rem, 8vw, 8rem);
 }
 
 .brandImage {
   position: relative;
-  width: clamp(12rem, 22vw, 20rem);
-  aspect-ratio: 1.45;
+  width: clamp(4.05rem, 9.9vw, 9.9rem);
+  translate: -4% 4%;
+  aspect-ratio: 1;
   flex: 0 0 auto;
   overflow: hidden;
   border-radius: 1.1rem;
 }
 
 .brandImage img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .wordmark {
@@ -214,7 +215,7 @@
 
   .brandLockup {
     display: grid;
-    grid-template-columns: minmax(6.5rem, 0.75fr) minmax(0, 1.25fr);
+    grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(0.75rem, 3vw, 1rem);
     width: 100%;
     margin-bottom: 4rem;
@@ -222,7 +223,7 @@
   }
 
   .brandImage {
-    width: 100%;
+    width: clamp(2.025rem, 10.35vw, 4.05rem);
     border-radius: 0.75rem;
   }
 
@@ -239,8 +240,8 @@
 }
 
 @media (max-width: 360px) {
-  .brandLockup {
-    grid-template-columns: minmax(5.75rem, 0.72fr) minmax(0, 1.28fr);
+  .brandImage {
+    width: clamp(1.8rem, 9.9vw, 2.25rem);
   }
 
   .wordmark {

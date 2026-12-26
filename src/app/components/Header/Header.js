@@ -160,17 +160,17 @@ export default function Header() {
         <Link
           className={styles.logo}
           href="/"
-          aria-label="Hi Blue Modular Industries LLP home"
+          aria-label="HI BLUE MODULAR INDUSTRIES LLP home"
         >
           <span className={styles.brandText}>
             <strong>
-              <span>HIBLUE MODULAR</span>
+              <span>HI BLUE MODULAR</span>
               <span>INDUSTRIES LLP</span>
             </strong>
             <small>
               <span>DESIGN</span>
               <i aria-hidden="true" />
-              <span>MANFACTURE</span>
+              <span>MANUFACTURE</span>
               <i aria-hidden="true" />
               <span>DELIVER</span>
             </small>
